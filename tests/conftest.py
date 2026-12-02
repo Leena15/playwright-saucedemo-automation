@@ -51,3 +51,20 @@ def logged_in_page(page, load_users):
         load_users["standard"]["password"]
     )
     return page
+
+
+@pytest.fixture
+def login_as(page, load_users):
+    """Log in as any user from users.json by key, e.g. login_as("error")."""
+    from pages.login_page import LoginPage
+
+    def _login(user_key):
+        login = LoginPage(page)
+        login.navigate()
+        login.login(
+            load_users[user_key]["username"],
+            load_users[user_key]["password"]
+        )
+        return page
+
+    return _login

@@ -13,6 +13,9 @@ class CheckoutStepOnePage:
         self.last_name_field.fill(last_name)
         self.postal_code_field.fill(postal_code)
 
+    def get_last_name_value(self) -> str:
+        return self.last_name_field.input_value()
+
     def continue_checkout(self):
         self.continue_button.click()
 

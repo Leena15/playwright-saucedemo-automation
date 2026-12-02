@@ -22,6 +22,7 @@ Tests are grouped by feature area:
 - `test_sorting.py` — sort functionality across all options
 - `test_cart.py` — cart operations and state management
 - `test_checkout.py` — purchase flow and validation
+- `test_user_behaviors.py` — the known defects of `error_user`, `visual_user` and `performance_glitch_user`
 
 ### User Type Coverage
 
@@ -29,9 +30,11 @@ Unlike most SauceDemo automation projects that only test `standard_user`, this s
 - `standard_user` — happy path baseline
 - `locked_out_user` — negative authentication test
 - `problem_user` — UI rendering defect detection
-- `performance_glitch_user` — slow response handling
-- `error_user` — error state validation
-- `visual_user` — visual inconsistency detection
+- `performance_glitch_user` — slow response handling: login must take at least 4.5s (the inventory page stalls for 5s) and still finish
+- `error_user` — error state validation: the last name can't be typed, checkout continues without it, Finish never completes the order, some items can't be added or removed, and sorting raises an error alert
+- `visual_user` — visual inconsistency detection: prices don't match the catalog, the first product image is broken, product names and an Add to cart button are misaligned, and the cart's Checkout button is misplaced
+
+Each special-user test asserts the defect is present, so a failure means the user type no longer behaves as documented. The behaviors come from the SauceDemo source ([saucelabs/sample-app-web](https://github.com/saucelabs/sample-app-web)).
 
 ### Browser Isolation
 
@@ -64,7 +67,8 @@ pytest-html generates a self-contained HTML report after every run. Reports incl
 | Sorting | 5 | 5 | 0 |
 | Cart | 6 | 5 | 1 |
 | Checkout | 8 | 3 | 5 |
-| **Total** | **35** | **23** | **12** |
+| User behaviors | 13 | 1 | 12 |
+| **Total** | **48** | **24** | **24** |
 
 ## Tools
 
