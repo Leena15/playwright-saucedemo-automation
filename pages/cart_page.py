@@ -25,5 +25,8 @@ class CartPage:
     def continue_shopping(self):
         self.continue_shopping_button.click()
 
+    def get_checkout_button_class(self) -> str:
+        return self.checkout_button.get_attribute("class")
+
     def proceed_to_checkout(self):
         self.checkout_button.click()

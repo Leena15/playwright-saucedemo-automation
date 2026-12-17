@@ -11,6 +11,7 @@ class InventoryPage:
         self.inventory_items = page.locator(".inventory_item")
         self.item_names = page.locator(".inventory_item_name")
         self.item_prices = page.locator(".inventory_item_price")
+        self.item_images = page.locator("img.inventory_item_img")
         self.sort_dropdown = page.locator('[data-test="product-sort-container"]')
         self.cart_badge = page.locator(".shopping_cart_badge")
         self.cart_link = page.locator(".shopping_cart_link")
@@ -23,6 +24,20 @@ class InventoryPage:
     def get_all_item_prices(self) -> list:
         raw = self.item_prices.all_inner_texts()
         return [float(p.replace("$", "")) for p in raw]
+
+    def get_all_item_image_srcs(self) -> list:
+        return [img.get_attribute("src") for img in self.item_images.all()]
+
+    def get_all_item_name_classes(self) -> list:
+        return [el.get_attribute("class") for el in self.item_names.all()]
+
+    def get_all_item_button_classes(self) -> list:
+        buttons = self.inventory_items.locator("button")
+        return [btn.get_attribute("class") for btn in buttons.all()]
+
+    def is_item_in_cart(self, item_name: str) -> bool:
+        slug = item_name.lower().replace(" ", "-")
+        return self.page.locator(f'[data-test="remove-{slug}"]').is_visible()
 
     def get_item_count(self) -> int:
         return self.inventory_items.count()

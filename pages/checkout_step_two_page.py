@@ -1,4 +1,6 @@
 class CheckoutStepTwoPage:
+    URL_PATH = "/checkout-step-two.html"
+
     def __init__(self, page):
         self.page = page
         self.item_names = page.locator(".inventory_item_name")
